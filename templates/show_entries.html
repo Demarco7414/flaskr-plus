@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<title>Flaskr</title>
+{% if entries %}
+    <ul>
+    {% for entry in entries
+        <li><h2>{{ entry.title }}</h2>{{ entry.text}}</li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No entries here so far</p>
+{% endif %}
+
+
+

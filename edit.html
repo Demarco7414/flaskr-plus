@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block title %}Edit Post{% endblock %}
+{% block content %}
+<h1> Edit Post</h1>
+<form method="post" class="row g-3">
+    <div class="col-12 col-md-6"
+        <label class="form-label" for="title">Title</label>
+        <input id="title" name="title" class="form-control"
+               value="{{ post.title }}" required>
+    </div>
+    <div class="col-12 col-md-6">
+        <label class="form-label" for="category">Categry</label>
+        <input id="category" name="category" class="form-control"
+               value="{{ post.category or '' }}">
+    </div>
+    <div class="col-12">
+        <label class="form-label" for="text">Text</label>
+        <textarea id="text" name="text" rows="8" class="form-control"
+                  required>{{ post.text }}</textarea>
+    </div>
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="{{ url_for('show_entries') }}" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+{% endblock %}
